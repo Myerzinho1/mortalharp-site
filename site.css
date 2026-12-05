@@ -49,7 +49,7 @@ header .cats a{flex:none;white-space:nowrap;padding:12px 2px}
 /* Capa */
 .capa{position:relative;display:grid;align-items:center;min-height:min(78svh,780px);isolation:isolate;background:#000}
 .capa>img,.capa>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.capa>img{object-fit:cover;object-position:100% 45%}
+.capa>img{object-fit:cover;object-position:100% 8%}
 .capa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--noite),transparent 22%),linear-gradient(90deg,#050203cc 20%,transparent 55%)}
 .capa>div{width:min(100%,1320px);margin:auto;padding:48px max(4vw,16px)}
 .capa h1{max-width:12em}
