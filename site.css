@@ -1,89 +1,235 @@
-/* Cores tiradas do mapa: pedra azul à noite, vela acesa, vitral vermelho. */
-:root{color-scheme:dark;--noite:#0e141b;--pedra:#18222d;--linha:#33414f;--papel:#ece4d6;--fraco:#b3b6b4;--vela:#f2c88c;--vitral:#a51d20}
+/* Estilo Dossiê do Mortalha: preto de fumaça, ferro, rubi e osso.
+   Ideia: a loja como um oratório mineiro numa noite de procissão, 1910. */
+:root{color-scheme:dark;--noite:#0a0506;--ferro:#4a3b38;--osso:#f1e2dc;--cinza:#bda9a6;--ouro:#f3dca8;--rubi:#ff5a6a;--vinho:#7a1220;--tit:"Cinzel Decorative",Cinzel,Georgia,serif;--sub:Cinzel,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--noite);color:var(--papel);font:18px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scrollbar-color:#5a2a2e #0a0506}
+body{margin:0;background:var(--noite);color:var(--osso);font:19px/1.5 "Crimson Pro",Georgia,serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,5.4vw,76px)}
-h2{font-size:clamp(30px,3.2vw,44px)}
-h3{font-size:26px}
+h1,h2,h3{margin:0;text-wrap:balance;text-shadow:0 2px 4px #000}
+h1{font:700 clamp(32px,4.4vw,60px)/1.08 var(--tit);color:#fff3ec;text-shadow:0 0 26px #ff2e5455,0 2px 4px #000}
+h2{font:700 clamp(23px,2.5vw,34px)/1.15 var(--sub);color:#fff3ec}
+h3{font:700 22px/1.2 var(--sub)}
 p{margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--vela);outline-offset:3px}
-.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 [hidden]{display:none!important}
-.topo{display:flex;align-items:center;gap:12px 28px;padding:12px max(5vw,16px)}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 24px/1 Grenze,Georgia,serif;margin-right:auto}
-.marca img{width:140px}
-.topo nav{display:flex;gap:24px}
-.topo nav a{text-decoration:none;padding:10px 0}
-.topo nav a:hover,footer a:hover{color:var(--vela)}
-select{font:inherit;font-size:16px;color:inherit;background:var(--pedra);border:1px solid var(--linha);border-radius:4px;padding:9px 10px;min-height:44px}
-.btn{display:inline-block;background:var(--vitral);color:#fff;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:4px}
-.btn:hover{background:#bf2a2c}
-.capa{position:relative;display:grid;min-height:min(86svh,860px)}
-.capa>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 60%}
-.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--noite),transparent 30%),linear-gradient(100deg,rgb(14 20 27/.9) 22%,transparent 58%)}
-.capa>div{position:relative;z-index:1;align-self:end;padding:0 max(5vw,16px) clamp(28px,5vw,64px);width:min(100%,max(50vw,560px))}
-.capa p{font-size:21px;max-width:38em;margin:16px 0 24px}
-.tour{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:32px;padding:clamp(32px,5vw,72px) max(5vw,16px);align-items:center}
-.tour figure{margin:0}
-.tour figure img,.produto img,#grande img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
-.tour figcaption{padding-top:12px;min-height:3.6em;color:var(--fraco)}
-.salas>p,.sub{color:var(--fraco);margin:8px 0 16px}
-.salas button{display:block;width:100%;text-align:left;font:500 20px/1.2 "Alegreya Sans",sans-serif;color:var(--papel);background:none;border:0;border-bottom:1px solid var(--linha);padding:11px 12px;min-height:44px;cursor:pointer}
-.salas button:hover{background:var(--pedra)}
-.salas button[aria-pressed=true]{background:var(--vela);color:#1b140c;font-weight:700}
-.faixa{padding:clamp(32px,5vw,72px) max(5vw,16px)}
-.produto{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;align-items:center;background:var(--pedra);text-decoration:none;border-radius:4px;overflow:hidden}
-.produto img{border-radius:0}
-.produto>div{padding:24px 32px 24px 0;display:grid;gap:12px}
-.produto h3{font-size:38px}
-.preco{color:var(--vela);font-weight:700;font-size:21px}
-.seta{text-decoration:underline;text-underline-offset:4px}
-.produto:hover .seta{color:var(--vela)}
-.como{background:var(--vitral)}
-.como ol{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.como p{margin-top:8px}
-.faq dl{margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px}
-.faq dt{font-weight:700;font-size:20px}
-.faq dd{margin:4px 0 0;color:var(--fraco)}
-.texto{max-width:900px}
-.faq.texto dl{grid-template-columns:1fr}
-.texto h1{margin-bottom:28px}
-.ficha-topo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:36px;padding:20px max(5vw,16px) 40px}
-.minis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
-.minis button{padding:0;border:2px solid transparent;border-radius:4px;background:none;cursor:pointer;overflow:hidden}
-.minis button[aria-pressed=true]{border-color:var(--vela)}
-.minis img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.ficha-topo aside{display:grid;gap:18px;align-content:start;justify-items:start}
-.ficha-topo h1{font-size:clamp(40px,4.4vw,64px)}
-.nota{font-size:16px;color:var(--fraco)}
-.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;border-top:1px solid var(--linha)}
-.duas ul,.duas ol{padding-left:1.2em;margin:18px 0}
-.duas li{margin-bottom:8px}
-.duas .faq dl{grid-template-columns:1fr;gap:18px}
-table{width:100%;border-collapse:collapse;margin:18px 0 12px}
-th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--linha)}
-th{font-weight:500;color:var(--fraco);width:38%}
-pre{background:var(--pedra);padding:14px 16px;border-radius:4px;overflow-x:auto;font-size:16px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:28px max(5vw,16px);border-top:1px solid var(--linha);font-size:16px;color:var(--fraco)}
-footer a+a{margin-left:20px}
-@media(max-width:820px){
-.tour,.produto,.ficha-topo,.duas{grid-template-columns:minmax(0,1fr)}
-.produto{gap:0}
-.produto>div{padding:20px}
+.pular{position:absolute;left:-999px;z-index:9;background:#000;padding:12px}
+.pular:focus{left:8px;top:8px}
+.secao{max-width:1320px;margin:auto;padding:clamp(40px,5vw,76px) max(4vw,16px)}
+.nota{font-size:17px;color:var(--cinza)}
+.preco{font:700 20px var(--sub);color:var(--ouro)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.faixa-arte{margin:10px auto 34px;width:min(100%,720px)}
+.secao>h2{text-align:center}
+
+/* Botão de ferro */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:4px 18px;border:10px solid transparent;border-image:url(/img/botao_largo.webp) 36 fill/10px stretch;font:700 16px/1.2 var(--sub);color:var(--osso);text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover,.cartao:hover .btn,.cartao:focus-visible .btn{border-image-source:url(/img/botao_largo_aceso.webp);color:#fff;text-shadow:0 0 12px #ff2e54}
+.grande{padding:4px 26px;border-image:url(/img/botao_largo_aceso.webp) 36/10px stretch;background:linear-gradient(#8a1626,#430911) padding-box;color:#fff}
+.grande:hover{filter:brightness(1.25)}
+
+/* Topo */
+header{position:relative;z-index:3;background:#070304}
+.topo{display:flex;align-items:center;gap:12px 28px;max-width:1320px;margin:auto;padding:12px max(4vw,16px) 8px}
+.marca{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 18px var(--sub);color:var(--ouro)}
+.marca img{width:150px}
+.busca{flex:1;display:flex;max-width:460px;margin-left:auto;border:1px solid var(--ferro);background:#12090b}
+.busca:focus-within{border-color:var(--rubi)}
+.busca input{flex:1;background:none;border:0;color:var(--osso);font:18px "Crimson Pro",Georgia,serif;padding:9px 14px;min-height:44px;outline:0}
+.busca input::placeholder{color:var(--cinza)}
+.busca button{width:48px;border:0;background:none;color:var(--ouro);cursor:pointer;display:grid;place-items:center}
+.menu{display:flex;gap:24px;font:700 15px var(--sub)}
+.menu a,.cats a{text-decoration:none;padding:12px 0}
+.menu a:hover,.cats a:hover,footer a:hover{color:#fff;text-shadow:0 0 12px #ff2e54aa}
+select{font:17px "Crimson Pro",Georgia,serif;color:var(--osso);background:#12090b;border:1px solid var(--ferro);padding:8px 10px;min-height:44px}
+header .cats{display:flex;justify-content:center;gap:8px 38px;padding:0 max(4vw,16px);font:500 15px var(--sub);color:var(--cinza);border-top:1px solid #2a1a1b;border-bottom:1px solid #5a1a22;box-shadow:0 1px 18px #7a122055;overflow-x:auto;scrollbar-width:none}
+header .cats a{flex:none;white-space:nowrap;padding:12px 2px}
+.cats a[aria-current],.menu a[aria-current]{color:#fff;box-shadow:inset 0 -2px var(--rubi)}
+
+/* Capa */
+.capa{position:relative;display:grid;align-items:center;min-height:min(78svh,780px);isolation:isolate;background:#000}
+.capa>img,.capa>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.capa>img{object-fit:cover;object-position:100% 45%}
+.capa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--noite),transparent 22%),linear-gradient(90deg,#050203cc 20%,transparent 55%)}
+.capa>div{width:min(100%,1320px);margin:auto;padding:48px max(4vw,16px)}
+.capa h1{max-width:12em}
+.capa p{max-width:29em;font-size:22px;margin:20px 0 28px;text-shadow:0 1px 3px #000}
+
+/* Vitrais das categorias */
+.janelas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.janelas a{position:relative;display:block;aspect-ratio:364/760;overflow:hidden;text-decoration:none;background:#000}
+.janelas img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s,filter .4s}
+.janelas a::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0a0506e6 62%,var(--noite))}
+.janelas span{position:absolute;z-index:1;inset:auto 8px 14px;text-align:center;display:grid;gap:3px;text-shadow:0 1px 3px #000}
+.janelas b{font:700 clamp(20px,2.1vw,29px)/1.1 var(--sub);color:#fff3ec}
+.janelas em{font-style:normal}
+.janelas small{font:700 15px var(--sub);color:var(--ouro)}
+.janelas .apagada img{filter:brightness(.72) saturate(.75)}
+.janelas .apagada small{color:var(--cinza)}
+.janelas a:hover img,.janelas a:focus-visible img{filter:brightness(1.22) saturate(1.1);transform:scale(1.025)}
+
+/* Destaque no oratório */
+.destaque{background:#000}
+.destaque .secao{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:36px;align-items:center}
+.oratorio{position:relative;display:block}
+.oratorio>img{width:100%}
+.oratorio span{position:absolute;left:26.9%;top:29.1%;width:46.3%;height:35.5%;overflow:hidden}
+.oratorio span::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 26px 8px #000}
+.oratorio span img{width:100%;height:100%;object-fit:cover;filter:brightness(1.45) saturate(1.1);transition:transform .6s}
+.oratorio:hover span img{transform:scale(1.05)}
+.ficha{display:grid;gap:16px;justify-items:start}
+.ficha h2{font-size:18px;color:var(--rubi)}
+.ficha h3{font:700 clamp(30px,3.2vw,46px)/1.08 var(--tit);color:#fff3ec;text-shadow:0 0 22px #ff2e5455}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags i{font-style:normal;font-size:16px;line-height:1.3;padding:4px 10px;border:1px solid var(--ferro);background:#1a0e10}
+
+/* Compra em três passos */
+.como{background:linear-gradient(#000,#0a050699 20% 80%,#0a0506),url(/img/azulejo.webp) center/230px}
+.como ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.como li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-content:start;background:#0d0607;border:1px solid var(--ferro);padding:22px}
+.como li b{grid-row:span 2;width:68px;height:68px;display:grid;place-items:center;background:url(/img/slot.webp) center/100% 100%;font:700 24px var(--sub);color:var(--ouro)}
+.como li h3{align-self:end}
+
+/* Comunidade */
+.comunidade{background:linear-gradient(90deg,#0a0506 22%,#0a0506d9 42%,transparent 78%),linear-gradient(#0a0506,transparent 18% 82%,#0a0506),url(/img/comunidade.webp) 100% 42%/72% auto no-repeat #0a0506}
+.comunidade>div{max-width:1320px;margin:auto;padding:clamp(70px,9vw,130px) max(4vw,16px);display:grid;gap:18px;justify-items:start}
+.comunidade h2{max-width:15em}
+.comunidade p{max-width:25em;font-size:21px}
+
+/* Catálogo */
+.loja{display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;align-items:start;padding-top:40px;min-height:70vh}
+.loja aside{padding-left:30px;background:url(/img/barra_ferro_rubi_v.webp) left top/14px 100% no-repeat}
+.loja aside h2{font-size:21px;margin-bottom:14px}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font:700 15px var(--sub);color:var(--ouro);padding:0 0 6px}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;cursor:pointer;border-bottom:1px solid #2a1a1b}
+fieldset label:hover{background:#1a0e10}
+fieldset input{flex:none;appearance:none;width:13px;height:13px;margin:0;rotate:45deg;border:1px solid var(--cinza);background:#000}
+fieldset input:checked{background:var(--rubi);border-color:var(--ouro);box-shadow:0 0 10px #ff2e54}
+fieldset label:has(:checked){color:#fff;background:linear-gradient(90deg,#5a101b99,transparent)}
+fieldset small{margin-left:auto;font-size:16px;color:var(--cinza)}
+.lista-topo{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:end;margin-bottom:26px}
+.lista-topo h1{font-size:clamp(30px,3.4vw,46px)}
+.lista-topo p{color:var(--cinza)}
+.lista-topo label{font-size:17px;color:var(--cinza)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px}
+.cartao{display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(#1b0d10,#0d0607);border:1px solid var(--ferro);box-shadow:0 10px 26px #000a;transition:border-color .25s}
+.cartao:hover{border-color:var(--rubi)}
+.foto{position:relative;display:block;overflow:hidden;border-bottom:1px solid var(--ferro)}
+.foto img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.cartao:hover .foto img{transform:scale(1.04)}
+.selo{position:absolute;right:0;top:14px;background:var(--vinho);color:#fff;font:700 15px var(--sub);padding:7px 14px 7px 22px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,10px 50%)}
+.info{flex:1;display:flex;flex-direction:column;gap:10px;padding:20px 22px}
+.info small{font:700 15px var(--sub);color:var(--rubi)}
+.info h3{font:700 27px/1.1 var(--tit);color:#fff3ec}
+.pe{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pe b{font:700 16px var(--sub);color:var(--ouro)}
+.so{grid-template-columns:minmax(0,1fr)}
+.vazio{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:center}
+.vazio img{height:420px;width:200px;object-fit:cover;object-position:top}
+.vazio p{margin:10px 0 18px}
+
+/* Produto */
+.prod{padding-top:22px}
+.trilha{display:flex;flex-wrap:wrap;font-size:17px;color:var(--cinza);margin-bottom:14px}
+.trilha>*+*::before{content:"";display:inline-block;width:6px;height:6px;margin:0 12px 3px;rotate:45deg;background:var(--rubi)}
+.vitrine{display:grid;grid-template-columns:minmax(0,17fr) minmax(0,8fr);gap:36px;align-items:start}
+figure{margin:0;border:1px solid var(--ferro);background:#0d0607}
+figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+figcaption{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;align-content:center;padding:12px 18px;min-height:84px}
+figcaption b{font:700 19px var(--sub);color:var(--ouro)}
+.minis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.minis button{padding:0;border:2px solid var(--ferro);background:#000;cursor:pointer}
+.minis img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.72}
+.minis button:hover img,.minis [aria-pressed=true] img{opacity:1}
+.minis [aria-pressed=true]{border-color:var(--rubi);box-shadow:0 0 14px #ff2e5488}
+.coroa{width:100%}
+.compra>div{display:grid;gap:16px;padding:22px 24px 26px;background:linear-gradient(#1d0c10,#0d0607);border:3px solid #5f5552;border-top:0;margin:-4px .9% 0}
+.compra h1{font-size:clamp(29px,2.9vw,42px)}
+.prod>.faixa-arte{margin-block:44px 34px}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 60px}
+.duas h2{font-size:25px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid;border-image:linear-gradient(90deg,var(--rubi),transparent 75%) 1}
+.duas ul{list-style:none;margin:0;padding:0}
+.duas ul li{position:relative;padding:7px 0 7px 28px}
+.duas ul li::before{content:"";position:absolute;left:4px;top:16px;width:9px;height:9px;rotate:45deg;background:var(--vinho);border:1px solid var(--ouro)}
+.duas ol{margin:0;padding-left:1.3em}
+.duas ol li{padding:5px 0}
+table{width:100%;border-collapse:collapse;margin-bottom:12px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #2e1d1e}
+th{font-weight:400;color:var(--cinza);width:36%}
+pre{margin:14px 0 0;background:#000;border:1px solid var(--ferro);padding:14px 18px;overflow-x:auto;font-size:17px;color:var(--ouro)}
+details{border-bottom:1px solid #2e1d1e}
+summary{cursor:pointer;list-style:none;display:flex;gap:14px;justify-content:space-between;align-items:center;min-height:50px;padding:8px 0;font-weight:600;font-size:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid var(--rubi);border-width:0 2px 2px 0;rotate:45deg}
+[open]>summary::after{rotate:225deg}
+details p{padding:0 0 16px;color:#dccbc6;max-width:62ch}
+
+/* Suporte e licença */
+.azulejos{background:linear-gradient(#0a0506,transparent 30% 70%,#0a0506),url(/img/azulejo.webp) center top/230px;padding:clamp(20px,5vw,64px) max(4vw,16px)}
+.papel{max-width:860px;margin:auto;background:#0d0607f5;border:1px solid var(--ferro);padding:clamp(24px,5vw,56px);box-shadow:0 20px 60px #000}
+.papel h1{margin-bottom:16px}
+.papel .acoes{margin-top:22px}
+.papel h2{font-size:24px;margin:26px 0 8px}
+.papel .faixa-arte{margin:28px auto 8px}
+
+/* Rodapé */
+footer{border-top:1px solid #5a1a22;background:linear-gradient(#0a0506f0,#0a0506d0),url(/img/azulejo.webp) center/230px}
+.rodape{max-width:1320px;margin:auto;padding:44px max(4vw,16px);display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:32px}
+.rod-marca img{width:190px;margin-bottom:12px}
+.rod-marca p{max-width:24em;color:var(--cinza);font-size:17px}
+footer h2{font-size:17px;color:var(--ouro);margin-bottom:8px}
+footer a{display:block;text-decoration:none;padding:7px 0;overflow-wrap:anywhere}
+
+@media(min-width:1000px){
+.so .cartao{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.so .foto{border:0;border-right:1px solid var(--ferro)}
+.so .foto img{height:100%;min-height:380px}
+.so .info{padding:28px;gap:14px}
+.so .info h3{font-size:36px}
+}
+@media(max-width:1000px){
 .topo{flex-wrap:wrap}
-.topo nav{order:3;width:100%;gap:20px}
-.salas>div{display:flex;flex-wrap:wrap;gap:8px}
-.salas button{width:auto;border:1px solid var(--linha);border-radius:4px;font-size:17px}
+.busca{order:5;flex-basis:100%;max-width:none}
+.menu{margin-left:auto}
+header .cats{justify-content:safe center}
+.vitrine,.destaque .secao{grid-template-columns:minmax(0,1fr)}
+.compra{max-width:520px;width:100%;margin:auto}
+.loja{grid-template-columns:200px minmax(0,1fr);gap:26px}
 }
-@media(max-width:600px){
-.capa::after{background:linear-gradient(to top,var(--noite) 8%,rgb(14 20 27/.84) 40%,transparent 66%)}
-.como ol{grid-template-columns:1fr;gap:20px}
+@media(max-width:720px){
+body{font-size:18px}
+.topo{gap:6px 18px}
+.marca{margin-right:auto}
+.marca img{width:118px}
+.marca span{font-size:15px}
+.menu{order:4;width:100%;margin:0;justify-content:space-between}
+header .cats{justify-content:flex-start;gap:24px}
+.capa{align-items:end;min-height:0}
+.capa>img{position:relative;height:auto;aspect-ratio:5/4;object-position:84% 50%}
+.capa>canvas{height:80vw}
+.capa::after{background:linear-gradient(to top,var(--noite) 45%,transparent 72%)}
+.capa>div{padding-block:0 32px;margin-top:-90px}
+.capa p{font-size:19px;margin:14px 0 20px}
+.janelas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.janelas a{aspect-ratio:364/640}
+.janelas em{font-size:16px;line-height:1.2}
+.oratorio{margin-inline:-12px}
+.como ol,.duas,.loja{grid-template-columns:minmax(0,1fr)}
+.como ol{gap:14px}
+.loja{padding-top:20px}
+.loja aside{padding:0;background:none}
+.loja aside h2{display:none}
+fieldset:first-of-type{display:none}
+fieldset{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0}
+fieldset label{border:1px solid #2a1a1b;padding:0 12px;gap:8px}
+fieldset small{margin:0}
+.vazio{grid-template-columns:110px minmax(0,1fr);gap:20px}
+.vazio img{width:110px;height:250px}
 .minis{grid-template-columns:repeat(4,minmax(0,1fr))}
-.marca img{width:112px}
-.capa p{font-size:18px}
+.comunidade{background:linear-gradient(#0a0506,transparent 60px 140px,#0a0506 280px),url(/img/comunidade.webp) center top/auto 290px no-repeat #0a0506}
+.comunidade>div{padding-top:250px}
+.rodape{grid-template-columns:1fr 1fr}
+.rod-marca,.rodape>:last-child{grid-column:1/-1}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
